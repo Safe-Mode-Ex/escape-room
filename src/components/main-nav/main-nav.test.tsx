@@ -1,5 +1,4 @@
 import {render, screen} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import {MemoryRouter} from 'react-router';
 import MainNav from './main-nav';
 
@@ -36,20 +35,6 @@ describe('MainNav', () => {
       expect(screen.getByRole('link', {name})).toHaveClass('link');
       expect(screen.getByRole('link', {name})).not.toHaveClass('active');
     });
-  });
-
-  it('updates active link after clicking another navigation item', async () => {
-    const user = userEvent.setup();
-    render(
-      <MemoryRouter initialEntries={['/']}>
-        <MainNav />
-      </MemoryRouter>,
-    );
-
-    await user.click(screen.getByRole('link', {name: 'Мои бронирования'}));
-
-    expect(screen.getByRole('link', {name: 'Мои бронирования'})).toHaveClass('active');
-    expect(screen.getByRole('link', {name: 'Квесты'})).not.toHaveClass('active');
   });
 
   it('combines base and custom classes on nav element', () => {

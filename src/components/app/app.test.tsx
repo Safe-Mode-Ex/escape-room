@@ -34,4 +34,12 @@ describe('App', () => {
     expect(screen.getByRole('link', {name: 'Маньяк'})).toBeInTheDocument();
     expect(screen.queryByRole('link', {name: 'Склеп'})).not.toBeInTheDocument();
   });
+
+  it('renders the booking page at /booking', () => {
+    window.history.pushState({}, '', '/booking');
+    render(<App />);
+
+    expect(screen.getByRole('main')).toHaveClass('page-content', 'decorated-page');
+    expect(screen.getByRole('heading', {level: 1, name: 'Бронирование квеста'})).toBeInTheDocument();
+  });
 });
