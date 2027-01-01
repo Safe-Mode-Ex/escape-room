@@ -1,3 +1,13 @@
+import {Quest} from './quest';
+
+export type Booking = Quest & {
+  id: string;
+  dateLabel: string;
+  time: string;
+  address: string;
+  metro: string;
+};
+
 export type BookingFormValues = {
   date: string;
   name: string;

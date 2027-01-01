@@ -1,5 +1,5 @@
 type PageTitleProps = {
-  subtitle: string;
+  subtitle?: string;
   title: string;
   className?: string;
   subtitleClassName?: string;
@@ -22,8 +22,14 @@ function PageTitle({
 
   return (
     <div className={classNames}>
-      <h1 className={subtitleClassNames}>{subtitle}</h1>
-      <TitleTag className={titleClassNames}>{title}</TitleTag>
+      {subtitle ? (
+        <>
+          <h1 className={subtitleClassNames}>{subtitle}</h1>
+          <TitleTag className={titleClassNames}>{title}</TitleTag>
+        </>
+      ) : (
+        <h1 className={titleClassNames}>{title}</h1>
+      )}
     </div>
   );
 }

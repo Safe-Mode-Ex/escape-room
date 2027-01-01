@@ -53,4 +53,28 @@ describe('QuestCard', () => {
 
     expect(screen.getByText('', {selector: 'div.quest-card'}).className).toBe('quest-card');
   });
+
+  it('does not render info and action by default', () => {
+    renderCard();
+
+    expect(screen.queryByText('', {selector: '.quest-card__info'})).not.toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('renders booking info and action when provided', () => {
+    render(
+      <MemoryRouter>
+        <QuestCard
+          {...QUEST}
+          action={<button className="quest-card__btn" type="button">Отменить</button>}
+          info="сегодня, 17:00"
+        />
+      </MemoryRouter>,
+    );
+
+    const info = screen.getByText('сегодня, 17:00');
+    expect(info).toHaveClass('quest-card__info');
+    expect(screen.getByText('', {selector: 'div.quest-card__info-wrapper'})).toContainElement(info);
+    expect(screen.getByRole('button', {name: 'Отменить'})).toHaveClass('quest-card__btn');
+  });
 });
