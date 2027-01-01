@@ -1,10 +1,12 @@
 import {render, screen} from '@testing-library/react';
-import {MemoryRouter} from 'react-router';
+import {MemoryRouter} from 'react-router-dom';
 import {Quest, QuestLevel, QuestType} from '../../types/quest';
+import {AppRoute} from '../../types/routes';
 import QuestCard from './quest-card';
 
 const QUEST: Quest = {
-  href: '/quest/crypt',
+  id: 'crypt',
+  href: `${AppRoute.Quest}/crypt`,
   image: 'crypt/crypt-size-s',
   imageAlt: 'Мужчина в клетке в подземелье.',
   level: QuestLevel.Hard,
@@ -24,7 +26,7 @@ describe('QuestCard', () => {
     renderCard();
 
     const link = screen.getByRole('link', {name: 'Склеп'});
-    expect(link).toHaveAttribute('href', '/quest/crypt');
+    expect(link).toHaveAttribute('href', `${AppRoute.Quest}/crypt`);
     expect(link).toHaveClass('quest-card__link');
 
     expect(screen.getByRole('list')).toHaveClass('tags', 'quest-card__tags');
@@ -43,7 +45,7 @@ describe('QuestCard', () => {
     expect(image).toHaveAttribute('width', '344');
     expect(image).toHaveAttribute('height', '232');
 
-    const source = screen.getByText('', {selector: 'source'});
+    const source = screen.getByTestId('quest-card-source');
     expect(source).toHaveAttribute('type', 'image/webp');
     expect(source).toHaveAttribute('srcset', `${imageRoot}.webp, ${imageRoot}@2x.webp 2x`);
   });
@@ -51,13 +53,13 @@ describe('QuestCard', () => {
   it('renders root element with only base class by default', () => {
     renderCard();
 
-    expect(screen.getByText('', {selector: 'div.quest-card'}).className).toBe('quest-card');
+    expect(screen.getByTestId('quest-card')).toHaveAttribute('class', 'quest-card');
   });
 
   it('does not render info and action by default', () => {
     renderCard();
 
-    expect(screen.queryByText('', {selector: '.quest-card__info'})).not.toBeInTheDocument();
+    expect(screen.queryByTestId('quest-card-info')).not.toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
@@ -74,7 +76,7 @@ describe('QuestCard', () => {
 
     const info = screen.getByText('сегодня, 17:00');
     expect(info).toHaveClass('quest-card__info');
-    expect(screen.getByText('', {selector: 'div.quest-card__info-wrapper'})).toContainElement(info);
+    expect(screen.getByTestId('quest-card-info-wrapper')).toContainElement(info);
     expect(screen.getByRole('button', {name: 'Отменить'})).toHaveClass('quest-card__btn');
   });
 });

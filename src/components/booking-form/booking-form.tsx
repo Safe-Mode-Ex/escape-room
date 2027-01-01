@@ -11,9 +11,6 @@ const FORM_ACTION = 'https://echo.htmlacademy.ru/';
 const NAME_PATTERN = /^[А-Яа-яЁёA-Za-z'’\- ]+$/;
 const TEL_PATTERN = /^\d{10,}$/;
 
-const NAME_PATTERN_SOURCE = '[А-Яа-яЁёA-Za-z\'’\\- ]{1,}';
-const TEL_PATTERN_SOURCE = '[0-9]{10,}';
-
 const NAME_REQUIRED_MESSAGE = 'Укажите имя';
 const NAME_PATTERN_MESSAGE = 'Имя может содержать только буквы, пробел, дефис и апостроф';
 const TEL_REQUIRED_MESSAGE = 'Укажите телефон';
@@ -104,9 +101,12 @@ function BookingForm({onSubmit}: BookingFormProps) {
             name={BOOKING_FIELD_NAMES.Date}
             slots={group.slots}
             register={register}
-            error={errors.date}
+            invalid={Boolean(errors.date)}
           />
         ))}
+        {errors.date && (
+          <span className="booking-form__date-error" role="alert">{errors.date.message}</span>
+        )}
       </fieldset>
       <fieldset className="booking-form__section">
         <legend className="visually-hidden">Контактная информация</legend>
@@ -116,7 +116,6 @@ function BookingForm({onSubmit}: BookingFormProps) {
           type="text"
           placeholder="Имя"
           required
-          pattern={NAME_PATTERN_SOURCE}
           className="booking-form__input"
           error={errors.name?.message}
           {...register(BOOKING_FIELD_NAMES.Name, {
@@ -130,7 +129,6 @@ function BookingForm({onSubmit}: BookingFormProps) {
           type="tel"
           placeholder="Телефон"
           required
-          pattern={TEL_PATTERN_SOURCE}
           className="booking-form__input"
           error={errors.tel?.message}
           {...register(BOOKING_FIELD_NAMES.Phone, {

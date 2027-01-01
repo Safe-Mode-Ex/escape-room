@@ -1,16 +1,7 @@
 import Button from '../button/button';
 import Tags from '../tags/tags';
-import {QuestLevelValue, QuestTypeValue} from '../../types/quest';
-
-const QUEST_TYPE_LABELS: Record<QuestTypeValue, string> = {
-  adventure: 'Приключения',
-  horror: 'Ужасы',
-  mystic: 'Мистика',
-  detective: 'Детектив',
-  sciFi: 'Sci-fi',
-};
-
-const BOOKING_PATH = '/booking';
+import {QUEST_TYPE_LABELS, QuestLevelValue, QuestTypeValue} from '../../types/quest';
+import {AppRoute} from '../../types/routes';
 
 type QuestInfoProps = {
   name: string;
@@ -34,7 +25,7 @@ function QuestInfo({name, type, level, people, description}: QuestInfoProps) {
         className="btn--cta quest-page__btn"
         isAccent
         text="Забронировать"
-        to={BOOKING_PATH}
+        to={AppRoute.Booking}
       />
     </div>
   );

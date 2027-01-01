@@ -1,4 +1,5 @@
-import {Link} from 'react-router';
+import classNames from 'classnames';
+import {Link} from 'react-router-dom';
 
 type ButtonProps = {
   text: string;
@@ -10,15 +11,14 @@ type ButtonProps = {
 };
 
 function Button({ text, to, className, isAccent = false, type = 'button', onClick }: ButtonProps) {
-  // TODO: добавить пакет classNames и заменить везде
-  const classNames = ['btn', isAccent ? 'btn--accent' : '', className ?? ''].filter(Boolean).join(' ');
+  const buttonClassNames = classNames('btn', {'btn--accent': isAccent}, className);
 
   if (to) {
-    return <Link className={classNames} to={to}>{text}</Link>;
+    return <Link className={buttonClassNames} to={to}>{text}</Link>;
   }
 
   return (
-    <button className={classNames} type={type} onClick={onClick}>
+    <button className={buttonClassNames} type={type} onClick={onClick}>
       {text}
     </button>
   );

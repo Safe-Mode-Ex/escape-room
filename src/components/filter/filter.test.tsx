@@ -115,8 +115,8 @@ describe('Filter', () => {
   it('prevents default form submission', () => {
     render(<Filter onChange={jest.fn()} value={INITIAL_VALUE} />);
 
-    const form = screen.getByText('', {selector: 'form'});
+    const form = screen.getByRole<HTMLInputElement>('radio', {name: 'Все квесты'}).form;
     expect(form).toHaveAttribute('method', 'get');
-    expect(fireEvent.submit(form)).toBe(false);
+    expect(fireEvent.submit(form as HTMLFormElement)).toBe(false);
   });
 });

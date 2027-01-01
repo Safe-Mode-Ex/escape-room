@@ -14,15 +14,15 @@ describe('CustomInput', () => {
   it('renders the custom class alongside the base class', () => {
     render(<CustomInput id="name" label="Ваше имя" className="booking-form__input" />);
 
-    const wrapper = screen.getByText('', {selector: 'div.custom-input'});
-    expect(wrapper).toHaveClass('custom-input', 'booking-form__input');
+    expect(screen.getByTestId('custom-input')).toHaveClass('custom-input', 'booking-form__input');
   });
 
   it('renders the error message and marks the input invalid', () => {
     render(<CustomInput id="name" label="Ваше имя" error="Укажите имя" />);
 
+    const input = screen.getByLabelText('Ваше имя');
     expect(screen.getByRole('alert')).toHaveTextContent('Укажите имя');
-    expect(screen.getByLabelText('Ваше имя')).toHaveAttribute('aria-invalid', 'true');
-    expect(screen.getByText('', {selector: 'div.custom-input'})).toHaveClass('is-invalid');
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByTestId('custom-input')).toHaveClass('is-invalid');
   });
 });

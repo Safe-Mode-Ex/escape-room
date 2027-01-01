@@ -1,3 +1,4 @@
+import classNames from 'classnames';
 import QuestCard from '../quest-card/quest-card';
 import {Quest} from '../../types/quest';
 
@@ -7,13 +8,12 @@ type CardsGridProps = {
 };
 
 function CardsGrid({quests, className}: CardsGridProps) {
-  const classNames = ['cards-grid', className ?? ''].filter(Boolean).join(' ');
-
   return (
-    <div className={classNames}>
+    <div className={classNames('cards-grid', className)} data-testid="cards-grid">
       {quests.map((quest) => (
         <QuestCard
-          key={quest.name}
+          key={quest.id}
+          id={quest.id}
           href={quest.href}
           image={quest.image}
           imageAlt={quest.imageAlt}

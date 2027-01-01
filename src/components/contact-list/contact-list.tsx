@@ -46,7 +46,7 @@ const CONTACTS: ContactItemData[] = [
 
 function ContactList() {
   return (
-    <dl className="contacts__list">
+    <dl className="contacts__list" data-testid="contacts-list">
       {CONTACTS.map((contact) => (
         <ContactItem key={contact.id} label={contact.label}>
           {contact.children}

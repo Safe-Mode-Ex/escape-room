@@ -4,6 +4,7 @@ import QuestBackground from '../../components/quest-background/quest-background'
 import QuestCard from '../../components/quest-card/quest-card';
 import {Booking} from '../../types/booking';
 import {QuestLevel, QuestType} from '../../types/quest';
+import {AppRoute} from '../../types/routes';
 
 const BACKGROUND_IMAGE = 'maniac/maniac-bg-size-m';
 const BACKGROUND_WIDTH = 1366;
@@ -13,7 +14,7 @@ const PAGE_TITLE = 'Мои бронирования';
 const BOOKINGS: Booking[] = [
   {
     id: 'maniac-today-17',
-    href: '/quest',
+    href: `${AppRoute.Quest}/maniac`,
     image: 'maniac/maniac-size-s',
     imageAlt: 'Мужчина в маске в тёмном переходе.',
     level: QuestLevel.Middle,
@@ -27,7 +28,7 @@ const BOOKINGS: Booking[] = [
   },
   {
     id: 'palace-tomorrow-17',
-    href: '/quest',
+    href: `${AppRoute.Quest}/palace`,
     image: 'palace/palace-size-s',
     imageAlt: 'Замок на возвышенности.',
     level: QuestLevel.Easy,
@@ -41,7 +42,7 @@ const BOOKINGS: Booking[] = [
   },
   {
     id: 'maniac-tomorrow-20',
-    href: '/quest',
+    href: `${AppRoute.Quest}/maniac`,
     image: 'maniac/maniac-size-s',
     imageAlt: 'Мужчина в маске в тёмном переходе.',
     level: QuestLevel.Middle,
@@ -81,6 +82,7 @@ function MyQuestsPage() {
                 />
               )}
               href={booking.href}
+              id={booking.id}
               image={booking.image}
               imageAlt={booking.imageAlt}
               info={getBookingInfo(booking)}

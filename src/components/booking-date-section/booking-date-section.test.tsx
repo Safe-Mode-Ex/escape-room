@@ -29,12 +29,11 @@ const Harness = () => {
       name="date"
       slots={SLOTS}
       register={form.register}
-      error={undefined}
     />
   );
 };
 
-const ErrorHarness = () => {
+const InvalidHarness = () => {
   const form = useForm<BookingFormValues>();
 
   return (
@@ -43,10 +42,7 @@ const ErrorHarness = () => {
       name="date"
       slots={SLOTS}
       register={form.register}
-      error={{
-        type: 'required',
-        message: 'Выберите дату и время',
-      }}
+      invalid
     />
   );
 };
@@ -71,9 +67,12 @@ describe('BookingDateSection', () => {
     expect(screen.getByRole('radio', {name: '15:00'})).toBeChecked();
   });
 
-  it('renders the group error when the form has an error', () => {
-    render(<ErrorHarness />);
+  it('marks radios invalid without rendering its own error message', () => {
+    render(<InvalidHarness />);
 
-    expect(screen.getByRole('alert')).toHaveTextContent('Выберите дату и время');
+    screen.getAllByRole<HTMLInputElement>('radio').forEach((radio) => {
+      expect(radio.labels?.[0]).toHaveClass('is-invalid');
+    });
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 });

@@ -1,4 +1,5 @@
 import {forwardRef, ForwardedRef} from 'react';
+import classNames from 'classnames';
 import type {InputHTMLAttributes} from 'react';
 
 type CustomRadioProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'className' | 'type'> & {
@@ -9,10 +10,9 @@ type CustomRadioProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'className' 
 
 const CustomRadio = forwardRef<HTMLInputElement, CustomRadioProps>((props: CustomRadioProps, ref: ForwardedRef<HTMLInputElement>) => {
   const {label, invalid, className, ...rest} = props;
-  const classNames = ['custom-radio', className ?? '', invalid ? 'is-invalid' : ''].filter(Boolean).join(' ');
 
   return (
-    <label className={classNames}>
+    <label className={classNames('custom-radio', className, {'is-invalid': invalid})}>
       <input
         ref={ref}
         type="radio"

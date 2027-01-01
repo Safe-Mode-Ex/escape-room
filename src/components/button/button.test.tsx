@@ -1,6 +1,7 @@
 import {render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {MemoryRouter, Route, Routes} from 'react-router';
+import {MemoryRouter, Route, Routes} from 'react-router-dom';
+import {AppRoute} from '../../types/routes';
 import Button from './button';
 
 describe('Button', () => {
@@ -43,12 +44,12 @@ describe('Button', () => {
   it('renders a link instead of a button when to is provided', () => {
     render(
       <MemoryRouter>
-        <Button text="Подробнее" to="/quest/crypt" />
+        <Button text="Подробнее" to={`${AppRoute.Quest}/crypt`} />
       </MemoryRouter>,
     );
 
     const link = screen.getByRole('link', {name: 'Подробнее'});
-    expect(link).toHaveAttribute('href', '/quest/crypt');
+    expect(link).toHaveAttribute('href', `${AppRoute.Quest}/crypt`);
     expect(link).toHaveClass('btn');
     expect(screen.queryByRole('button', {name: 'Подробнее'})).not.toBeInTheDocument();
   });
@@ -57,11 +58,11 @@ describe('Button', () => {
     const user = userEvent.setup();
     const handleClick = jest.fn();
     render(
-      <MemoryRouter initialEntries={['/']}>
-        <Button onClick={handleClick} text="Подробнее" to="/quest/crypt" type="submit" />
+      <MemoryRouter initialEntries={[AppRoute.Quests]}>
+        <Button onClick={handleClick} text="Подробнее" to={`${AppRoute.Quest}/crypt`} type="submit" />
         <Routes>
-          <Route element={<p>Главная</p>} path="/" />
-          <Route element={<p>Страница квеста</p>} path="/quest/crypt" />
+          <Route element={<p>Главная</p>} path={AppRoute.Quests} />
+          <Route element={<p>Страница квеста</p>} path={`${AppRoute.Quest}/crypt`} />
         </Routes>
       </MemoryRouter>,
     );
