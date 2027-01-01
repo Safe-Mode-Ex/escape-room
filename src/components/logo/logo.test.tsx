@@ -7,7 +7,6 @@ describe('Logo', () => {
     render(<Logo />);
 
     const logo = screen.getByText('', {selector: 'span'});
-    expect(logo).toHaveClass('logo');
     expect(logo.className).toBe('logo');
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
 
