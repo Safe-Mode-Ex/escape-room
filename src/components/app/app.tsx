@@ -1,5 +1,21 @@
-function App(): JSX.Element {
-  return <p>Hello, world!</p>;
+import {BrowserRouter, Navigate, Route, Routes} from 'react-router';
+import QuestsPage from '../../pages/quests-page/quests-page';
+import Footer from '../footer/footer';
+import Header from '../header/header';
+
+function App() {
+  return (
+    <BrowserRouter>
+      <div className="wrapper">
+        <Header />
+        <Routes>
+          <Route element={<QuestsPage />} path="/" />
+          <Route element={<Navigate replace to="/" />} path="*" />
+        </Routes>
+        <Footer />
+      </div>
+    </BrowserRouter>
+  );
 }
 
 export default App;
