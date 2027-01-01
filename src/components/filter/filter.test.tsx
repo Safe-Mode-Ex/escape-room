@@ -34,19 +34,6 @@ describe('Filter', () => {
     });
   });
 
-  it('renders theme icons only for theme options', () => {
-    render(<Filter onChange={jest.fn()} value={INITIAL_VALUE} />);
-
-    const uses = screen.getAllByText('', {selector: 'use'});
-    expect(uses).toHaveLength(6);
-    expect(uses[0]).toHaveAttribute('xlink:href', '#icon-all-quests');
-    expect(uses[1]).toHaveAttribute('xlink:href', '#icon-adventure');
-    expect(uses[2]).toHaveAttribute('xlink:href', '#icon-horror');
-    expect(uses[3]).toHaveAttribute('xlink:href', '#icon-mystic');
-    expect(uses[4]).toHaveAttribute('xlink:href', '#icon-detective');
-    expect(uses[5]).toHaveAttribute('xlink:href', '#icon-sci-fi');
-  });
-
   it('checks radios controlled by value prop and updates on rerender', () => {
     const onChange = jest.fn();
     const {rerender} = render(

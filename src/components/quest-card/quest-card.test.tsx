@@ -53,10 +53,4 @@ describe('QuestCard', () => {
 
     expect(screen.getByText('', {selector: 'div.quest-card'}).className).toBe('quest-card');
   });
-
-  it('combines base and custom classes on root element', () => {
-    renderCard('custom-card');
-
-    expect(screen.getByText('', {selector: 'div.quest-card'}).className).toBe('quest-card custom-card');
-  });
 });

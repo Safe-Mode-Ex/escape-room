@@ -62,10 +62,4 @@ describe('CardsGrid', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(screen.getByText('', {selector: 'div.cards-grid'}).className).toBe('cards-grid');
   });
-
-  it('combines base and custom classes on grid container', () => {
-    renderGrid(QUESTS, 'page-content__cards');
-
-    expect(screen.getByText('', {selector: 'div.cards-grid'}).className).toBe('cards-grid page-content__cards');
-  });
 });

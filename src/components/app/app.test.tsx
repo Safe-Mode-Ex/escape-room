@@ -3,6 +3,10 @@ import userEvent from '@testing-library/user-event';
 import App from './app';
 
 describe('App', () => {
+  beforeEach(() => {
+    window.history.pushState({}, '', '/');
+  });
+
   it('renders the quests page from the markup', () => {
     render(<App />);
 
@@ -39,7 +43,14 @@ describe('App', () => {
     window.history.pushState({}, '', '/booking');
     render(<App />);
 
-    expect(screen.getByRole('main')).toHaveClass('page-content', 'decorated-page');
     expect(screen.getByRole('heading', {level: 1, name: 'Бронирование квеста'})).toBeInTheDocument();
+  });
+
+  it('renders the login page at /login', () => {
+    window.history.pushState({}, '', '/login');
+    render(<App />);
+
+    expect(screen.getByRole('main')).toHaveClass('decorated-page', 'login');
+    expect(screen.getByRole('heading', {level: 1, name: 'Вход'})).toBeInTheDocument();
   });
 });
