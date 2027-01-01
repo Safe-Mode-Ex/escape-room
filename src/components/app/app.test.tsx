@@ -60,4 +60,11 @@ describe('App', () => {
 
     expect(screen.getByRole('heading', {level: 1, name: 'Мои бронирования'})).toBeInTheDocument();
   });
+
+  it('renders contacts page at /contacts', () => {
+    window.history.pushState({}, '', '/contacts');
+    render(<App />);
+
+    expect(screen.getByRole('heading', {level: 1, name: 'Контакты'})).toBeInTheDocument();
+  });
 });
