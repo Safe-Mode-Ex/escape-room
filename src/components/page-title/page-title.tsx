@@ -1,10 +1,14 @@
+type SubtitleTagName = 'h1' | 'p';
+type TitleTagName = 'h1' | 'h2' | 'p';
+
 type PageTitleProps = {
   subtitle?: string;
   title: string;
   className?: string;
   subtitleClassName?: string;
   titleClassName?: string;
-  titleTag?: 'h2' | 'p';
+  subtitleTag?: SubtitleTagName;
+  titleTag?: TitleTagName;
 };
 
 function PageTitle({
@@ -13,22 +17,24 @@ function PageTitle({
   className,
   subtitleClassName,
   titleClassName,
-  titleTag = 'h2',
+  subtitleTag = 'h1',
+  titleTag,
 }: PageTitleProps) {
   const classNames = ['page-content__title-wrapper', className ?? ''].filter(Boolean).join(' ');
   const subtitleClassNames = ['subtitle', 'page-content__subtitle', subtitleClassName ?? ''].filter(Boolean).join(' ');
   const titleClassNames = ['title', 'title--size-m', 'page-content__title', titleClassName ?? ''].filter(Boolean).join(' ');
-  const TitleTag = titleTag;
+  const SubtitleTag: SubtitleTagName = subtitleTag;
+  const TitleTag: TitleTagName = subtitle ? (titleTag ?? 'h2') : 'h1';
 
   return (
     <div className={classNames}>
       {subtitle ? (
         <>
-          <h1 className={subtitleClassNames}>{subtitle}</h1>
+          <SubtitleTag className={subtitleClassNames}>{subtitle}</SubtitleTag>
           <TitleTag className={titleClassNames}>{title}</TitleTag>
         </>
       ) : (
-        <h1 className={titleClassNames}>{title}</h1>
+        <TitleTag className={titleClassNames}>{title}</TitleTag>
       )}
     </div>
   );
