@@ -20,13 +20,13 @@ describe('QuestBackground', () => {
   });
 
   it('renders image with jpg src, sizes and empty alt', () => {
-    render(<QuestBackground image="maniac/maniac-size-m" />);
+    render(<QuestBackground image="maniac/maniac-size-m" width={1366} height={1959} />);
     const image = screen.getByAltText('');
 
     expect(image).toHaveAttribute('src', `${imageRoot}.jpg`);
     expect(image).toHaveAttribute('srcset', `${imageRoot}@2x.jpg 2x`);
     expect(image).toHaveAttribute('width', '1366');
-    expect(image).toHaveAttribute('height', '768');
+    expect(image).toHaveAttribute('height', '1959');
     expect(image).toHaveAttribute('alt', '');
   });
 });
