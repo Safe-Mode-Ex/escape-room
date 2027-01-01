@@ -1,3 +1,4 @@
+import {ReactNode} from 'react';
 import {Link} from 'react-router';
 import Tags from '../tags/tags';
 import {Quest} from '../../types/quest';
@@ -8,9 +9,11 @@ const IMAGE_HEIGHT = 232;
 
 type QuestCardProps = Quest & {
   className?: string;
+  info?: ReactNode;
+  action?: ReactNode;
 };
 
-function QuestCard({name, href, image, imageAlt, people, level, className}: QuestCardProps) {
+function QuestCard({name, href, image, imageAlt, people, level, className, info, action}: QuestCardProps) {
   const imagePath = `${IMAGE_ROOT}${image}`;
   const classNames = ['quest-card', className ?? ''].filter(Boolean).join(' ');
 
@@ -31,8 +34,10 @@ function QuestCard({name, href, image, imageAlt, people, level, className}: Ques
       <div className="quest-card__content">
         <div className="quest-card__info-wrapper">
           <Link className="quest-card__link" to={href}>{name}</Link>
+          {info && <span className="quest-card__info">{info}</span>}
         </div>
         <Tags className="quest-card__tags" level={level} people={people} />
+        {action}
       </div>
     </div>
   );

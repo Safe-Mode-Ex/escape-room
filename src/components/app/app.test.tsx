@@ -53,4 +53,11 @@ describe('App', () => {
     expect(screen.getByRole('main')).toHaveClass('decorated-page', 'login');
     expect(screen.getByRole('heading', {level: 1, name: 'Вход'})).toBeInTheDocument();
   });
+
+  it('renders my quests page at /my-quests', () => {
+    window.history.pushState({}, '', '/my-quests');
+    render(<App />);
+
+    expect(screen.getByRole('heading', {level: 1, name: 'Мои бронирования'})).toBeInTheDocument();
+  });
 });
