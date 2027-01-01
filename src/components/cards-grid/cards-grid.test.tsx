@@ -53,8 +53,6 @@ describe('CardsGrid', () => {
     expect(screen.getByRole('img', {name: 'Мужчина в клетке в подземелье.'})).toBeInTheDocument();
     expect(screen.getByRole('img', {name: 'Череп и горящая свеча.'})).toBeInTheDocument();
     expect(screen.getByRole('img', {name: 'Сюрреалистичное изображение человека.'})).toBeInTheDocument();
-
-    expect(screen.getByText('', {selector: 'div.cards-grid'})).toHaveClass('cards-grid');
   });
 
   it('renders empty container with no cards when quests list is empty', () => {

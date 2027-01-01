@@ -1,6 +1,7 @@
 import {BrowserRouter, Navigate, Route, Routes} from 'react-router';
 import QuestsPage from '../../pages/quests-page/quests-page';
 import QuestPage from '../../pages/quest-page/quest-page';
+import BookingPage from '../../pages/booking-page/booking-page';
 import Footer from '../footer/footer';
 import Header from '../header/header';
 
@@ -12,6 +13,7 @@ function App() {
         <Routes>
           <Route element={<QuestsPage />} path="/" />
           <Route element={<QuestPage />} path="/quest" />
+          <Route element={<BookingPage />} path="/booking" />
           <Route element={<Navigate replace to="/" />} path="*" />
         </Routes>
         <Footer />
