@@ -25,3 +25,12 @@ export type Quest = {
   type: QuestTypeValue;
   level: QuestLevelValue;
 };
+
+export type QuestDetails = {
+  name: string;
+  type: QuestTypeValue;
+  level: QuestLevelValue;
+  people: string;
+  description: string;
+  backgroundImage: string;
+};
