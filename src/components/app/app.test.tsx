@@ -1,8 +1,37 @@
 import {render, screen} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import App from './app';
 
-test('Renders app-component', () => {
-  render(<App />);
-  const textElement = screen.getByText(/Hello, world!/i);
-  expect(textElement).toBeInTheDocument();
+describe('App', () => {
+  it('renders the quests page from the markup', () => {
+    render(<App />);
+
+    expect(screen.getByRole('heading', {level: 1, name: 'квесты в Санкт-Петербурге'})).toBeInTheDocument();
+    expect(screen.getByRole('heading', {level: 2, name: 'Выберите тематику'})).toBeInTheDocument();
+    expect(screen.getByRole('link', {name: 'Квесты'})).toHaveClass('active');
+    expect(screen.getAllByRole('img')).toHaveLength(11);
+    expect(screen.getByRole('link', {name: 'Склеп'})).toBeInTheDocument();
+    expect(screen.getByRole('link', {name: 'Марс-2056'})).toBeInTheDocument();
+    expect(screen.getAllByRole('radio')).toHaveLength(10);
+    expect(screen.getByRole('radio', {name: 'Все квесты'})).toBeChecked();
+    expect(screen.getByRole('radio', {name: 'Любой'})).toBeChecked();
+    expect(screen.getByRole('link', {name: 'Skype'})).toBeInTheDocument();
+    expect(screen.getByRole('link', {name: 'ВКонтакте'})).toBeInTheDocument();
+  });
+
+  it('filters quests by theme and difficulty', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('radio', {name: 'Ужасы'}));
+
+    expect(screen.getByRole('link', {name: 'Склеп'})).toBeInTheDocument();
+    expect(screen.getByRole('link', {name: 'Маньяк'})).toBeInTheDocument();
+    expect(screen.queryByRole('link', {name: 'Ритуал'})).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('radio', {name: 'Средний'}));
+
+    expect(screen.getByRole('link', {name: 'Маньяк'})).toBeInTheDocument();
+    expect(screen.queryByRole('link', {name: 'Склеп'})).not.toBeInTheDocument();
+  });
 });
