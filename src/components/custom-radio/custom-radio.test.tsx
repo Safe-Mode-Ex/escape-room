@@ -15,12 +15,14 @@ describe('CustomRadio', () => {
   it('renders the custom class alongside the base class', () => {
     render(<CustomRadio id="today9h45m" name="date" value="today9h45m" label="9:45" className="booking-form__date" />);
 
-    expect(screen.getByText('', {selector: 'label.custom-radio'})).toHaveClass('custom-radio', 'booking-form__date');
+    const radio = screen.getByRole<HTMLInputElement>('radio');
+    expect(radio.labels?.[0]).toHaveClass('custom-radio', 'booking-form__date');
   });
 
   it('renders the invalid state when invalid is set', () => {
     render(<CustomRadio id="today9h45m" name="date" value="today9h45m" label="9:45" invalid />);
 
-    expect(screen.getByText('', {selector: 'label.custom-radio'})).toHaveClass('is-invalid');
+    const radio = screen.getByRole<HTMLInputElement>('radio');
+    expect(radio.labels?.[0]).toHaveClass('is-invalid');
   });
 });

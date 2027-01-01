@@ -1,4 +1,4 @@
-import {BrowserRouter, Navigate, Route, Routes} from 'react-router';
+import {BrowserRouter, Navigate, Route, Routes} from 'react-router-dom';
 import QuestsPage from '../../pages/quests-page/quests-page';
 import QuestPage from '../../pages/quest-page/quest-page';
 import BookingPage from '../../pages/booking-page/booking-page';
@@ -7,6 +7,7 @@ import MyQuestsPage from '../../pages/my-quests-page/my-quests-page';
 import ContactsPage from '../../pages/contacts-page/contacts-page';
 import Footer from '../footer/footer';
 import Header from '../header/header';
+import {AppRoute} from '../../types/routes';
 
 function App() {
   return (
@@ -14,13 +15,13 @@ function App() {
       <div className="wrapper">
         <Header />
         <Routes>
-          <Route element={<QuestsPage />} path="/" />
-          <Route element={<QuestPage />} path="/quest" />
-          <Route element={<BookingPage />} path="/booking" />
-          <Route element={<LoginPage />} path="/login" />
-          <Route element={<ContactsPage />} path="/contacts" />
-          <Route element={<MyQuestsPage />} path="/my-quests" />
-          <Route element={<Navigate replace to="/" />} path="*" />
+          <Route element={<QuestsPage />} path={AppRoute.Quests} />
+          <Route element={<QuestPage />} path={`${AppRoute.Quest}/:id`} />
+          <Route element={<BookingPage />} path={AppRoute.Booking} />
+          <Route element={<LoginPage />} path={AppRoute.Login} />
+          <Route element={<ContactsPage />} path={AppRoute.Contacts} />
+          <Route element={<MyQuestsPage />} path={AppRoute.MyQuests} />
+          <Route element={<Navigate replace to={AppRoute.Quests} />} path={AppRoute.Any} />
         </Routes>
         <Footer />
       </div>

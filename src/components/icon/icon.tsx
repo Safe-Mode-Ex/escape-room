@@ -7,7 +7,7 @@ type IconProps = {
 
 function Icon({name, width, height, className}: IconProps) {
   return (
-    <svg className={className} width={width} height={height} aria-hidden="true">
+    <svg className={className} width={width} height={height} aria-hidden="true" data-testid={`icon-${name}`}>
       <use xlinkHref={`#${name}`} />
     </svg>
   );

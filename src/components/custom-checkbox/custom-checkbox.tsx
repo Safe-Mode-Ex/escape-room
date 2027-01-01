@@ -1,4 +1,5 @@
 import {forwardRef, ForwardedRef} from 'react';
+import classNames from 'classnames';
 import Icon from '../icon/icon';
 import type {ReactNode} from 'react';
 import type {InputHTMLAttributes} from 'react';
@@ -11,11 +12,10 @@ type CustomCheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'classNam
 
 const CustomCheckbox = forwardRef<HTMLInputElement, CustomCheckboxProps>((props: CustomCheckboxProps, ref: ForwardedRef<HTMLInputElement>) => {
   const {label, error, className, ...rest} = props;
-  const classNames = ['custom-checkbox', className ?? '', error ? 'is-invalid' : ''].filter(Boolean).join(' ');
 
   return (
     <>
-      <label className={classNames}>
+      <label className={classNames('custom-checkbox', className, {'is-invalid': error})}>
         <input
           ref={ref}
           type="checkbox"

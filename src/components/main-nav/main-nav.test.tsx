@@ -1,11 +1,12 @@
 import {render, screen} from '@testing-library/react';
-import {MemoryRouter} from 'react-router';
+import {MemoryRouter} from 'react-router-dom';
+import {AppRoute} from '../../types/routes';
 import MainNav from './main-nav';
 
 const ACTIVE_CASES = [
-  {activeName: 'Квесты', inactiveNames: ['Контакты', 'Мои бронирования'], path: '/'},
-  {activeName: 'Контакты', inactiveNames: ['Квесты', 'Мои бронирования'], path: '/contacts'},
-  {activeName: 'Мои бронирования', inactiveNames: ['Квесты', 'Контакты'], path: '/my-quests'},
+  {activeName: 'Квесты', inactiveNames: ['Контакты', 'Мои бронирования'], path: AppRoute.Quests},
+  {activeName: 'Контакты', inactiveNames: ['Квесты', 'Мои бронирования'], path: AppRoute.Contacts},
+  {activeName: 'Мои бронирования', inactiveNames: ['Квесты', 'Контакты'], path: AppRoute.MyQuests},
 ];
 
 describe('MainNav', () => {
@@ -18,9 +19,9 @@ describe('MainNav', () => {
 
     expect(screen.getByRole('navigation').className).toBe('main-nav');
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
-    expect(screen.getByRole('link', {name: 'Квесты'})).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', {name: 'Контакты'})).toHaveAttribute('href', '/contacts');
-    expect(screen.getByRole('link', {name: 'Мои бронирования'})).toHaveAttribute('href', '/my-quests');
+    expect(screen.getByRole('link', {name: 'Квесты'})).toHaveAttribute('href', AppRoute.Quests);
+    expect(screen.getByRole('link', {name: 'Контакты'})).toHaveAttribute('href', AppRoute.Contacts);
+    expect(screen.getByRole('link', {name: 'Мои бронирования'})).toHaveAttribute('href', AppRoute.MyQuests);
   });
 
   it.each(ACTIVE_CASES)('marks only the link matching $path as active', ({activeName, inactiveNames, path}) => {

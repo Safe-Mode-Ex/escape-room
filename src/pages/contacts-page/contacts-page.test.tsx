@@ -14,10 +14,10 @@ describe('ContactsPage', () => {
     expect(subtitle).toHaveClass('subtitle');
     expect(subtitle.tagName).toBe('P');
 
-    const titleWrapper = screen.getByText('', {selector: 'div.page-content__title-wrapper'});
+    const titleWrapper = screen.getByTestId('page-title');
     expect(titleWrapper).toHaveClass('page-content__title-wrapper', 'page-content__title-wrapper--underlined');
 
-    expect(screen.getByText('', {selector: 'dl.contacts__list'})).toHaveClass('contacts__list');
-    expect(screen.getByText('', {selector: 'div.map__container'})).toBeInTheDocument();
+    expect(screen.getByTestId('contacts-list')).toHaveClass('contacts__list');
+    expect(screen.getByTestId('contacts-map-container')).toBeInTheDocument();
   });
 });

@@ -5,23 +5,23 @@ describe('Logo', () => {
   it('renders a non-clickable span with icon by default', () => {
     render(<Logo />);
 
-    const logo = screen.getByText('', {selector: 'span'});
-    expect(logo.className).toBe('logo');
+    const logo = screen.getByTestId('logo');
+    expect(logo).toHaveAttribute('class', 'logo');
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
 
-    const svg = screen.getByText('', {selector: 'svg'});
+    const svg = screen.getByTestId('icon-logo');
     expect(svg).toHaveAttribute('width', '134');
     expect(svg).toHaveAttribute('height', '52');
-    expect(screen.getByText('', {selector: 'use'})).toHaveAttribute('xlink:href', '#logo');
+    expect(svg).toContainHTML('<use xlink:href="#logo"></use>');
   });
 
   it('combines base and custom classes on span', () => {
     const {rerender} = render(<Logo />);
 
-    expect(screen.getByText('', {selector: 'span'}).className).toBe('logo');
+    expect(screen.getByTestId('logo')).toHaveAttribute('class', 'logo');
 
     rerender(<Logo className="header__logo" />);
 
-    expect(screen.getByText('', {selector: 'span'}).className).toBe('logo header__logo');
+    expect(screen.getByTestId('logo')).toHaveAttribute('class', 'logo header__logo');
   });
 });

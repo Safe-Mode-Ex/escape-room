@@ -1,6 +1,7 @@
 import {render, screen} from '@testing-library/react';
-import {MemoryRouter} from 'react-router';
+import {MemoryRouter} from 'react-router-dom';
 import {QuestLevel, QuestType} from '../../types/quest';
+import {AppRoute} from '../../types/routes';
 import QuestInfo from './quest-info';
 
 const QUEST_INFO = {
@@ -52,7 +53,7 @@ describe('QuestInfo', () => {
     renderQuestInfo();
 
     const link = screen.getByRole('link', {name: 'Забронировать'});
-    expect(link).toHaveAttribute('href', '/booking');
+    expect(link).toHaveAttribute('href', AppRoute.Booking);
     expect(link).toHaveClass('btn', 'btn--accent', 'btn--cta', 'quest-page__btn');
   });
 });

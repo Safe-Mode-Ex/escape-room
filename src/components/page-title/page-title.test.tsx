@@ -17,7 +17,8 @@ describe('PageTitle', () => {
 
     const title = screen.getByRole('heading', {level: 1, name: 'Мои бронирования'});
     expect(title).toHaveClass('title', 'title--size-m', 'page-content__title');
-    expect(screen.getByText('', {selector: 'div.page-content__title-wrapper'})).toContainElement(title);
+    expect(screen.getByTestId('page-title')).toHaveClass('page-content__title-wrapper');
+    expect(screen.getByTestId('page-title')).toContainElement(title);
     expect(screen.queryByRole('heading', {level: 2})).not.toBeInTheDocument();
   });
 });

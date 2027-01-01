@@ -1,11 +1,13 @@
 import {render, screen} from '@testing-library/react';
-import {MemoryRouter} from 'react-router';
+import {MemoryRouter} from 'react-router-dom';
 import {Quest, QuestLevel, QuestType} from '../../types/quest';
+import {AppRoute} from '../../types/routes';
 import CardsGrid from './cards-grid';
 
 const QUESTS: Quest[] = [
   {
-    href: '/quest/crypt',
+    id: 'crypt',
+    href: `${AppRoute.Quest}/crypt`,
     image: 'crypt/crypt-size-s',
     imageAlt: 'Мужчина в клетке в подземелье.',
     level: QuestLevel.Hard,
@@ -14,7 +16,8 @@ const QUESTS: Quest[] = [
     type: QuestType.Horror,
   },
   {
-    href: '/quest/ritual',
+    id: 'ritual',
+    href: `${AppRoute.Quest}/ritual`,
     image: 'ritual/ritual-size-s',
     imageAlt: 'Череп и горящая свеча.',
     level: QuestLevel.Easy,
@@ -23,7 +26,8 @@ const QUESTS: Quest[] = [
     type: QuestType.Mystic,
   },
   {
-    href: '/quest/mars',
+    id: 'mars',
+    href: `${AppRoute.Quest}/mars`,
     image: 'mars/mars-size-s',
     imageAlt: 'Сюрреалистичное изображение человека.',
     level: QuestLevel.Easy,
@@ -46,9 +50,9 @@ describe('CardsGrid', () => {
     expect(screen.getAllByRole('link')).toHaveLength(QUESTS.length);
     expect(screen.getAllByRole('img')).toHaveLength(QUESTS.length);
 
-    expect(screen.getByRole('link', {name: 'Склеп'})).toHaveAttribute('href', '/quest/crypt');
-    expect(screen.getByRole('link', {name: 'Ритуал'})).toHaveAttribute('href', '/quest/ritual');
-    expect(screen.getByRole('link', {name: 'Марс-2056'})).toHaveAttribute('href', '/quest/mars');
+    expect(screen.getByRole('link', {name: 'Склеп'})).toHaveAttribute('href', `${AppRoute.Quest}/crypt`);
+    expect(screen.getByRole('link', {name: 'Ритуал'})).toHaveAttribute('href', `${AppRoute.Quest}/ritual`);
+    expect(screen.getByRole('link', {name: 'Марс-2056'})).toHaveAttribute('href', `${AppRoute.Quest}/mars`);
 
     expect(screen.getByRole('img', {name: 'Мужчина в клетке в подземелье.'})).toBeInTheDocument();
     expect(screen.getByRole('img', {name: 'Череп и горящая свеча.'})).toBeInTheDocument();
@@ -60,6 +64,6 @@ describe('CardsGrid', () => {
 
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
-    expect(screen.getByText('', {selector: 'div.cards-grid'}).className).toBe('cards-grid');
+    expect(screen.getByTestId('cards-grid')).toHaveClass('cards-grid');
   });
 });

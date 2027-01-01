@@ -1,24 +1,18 @@
-import {QuestLevelValue, QuestTypeValue} from './quest';
+import {QuestLevel, QuestType} from './quest';
 
 export const FilterType = {
   All: 'all',
-  Adventure: 'adventure',
-  Horror: 'horror',
-  Mystic: 'mystic',
-  Detective: 'detective',
-  SciFi: 'sciFi',
+  ...QuestType,
 } as const;
 
-export type FilterTypeValue = 'all' | QuestTypeValue;
+export type FilterTypeValue = (typeof FilterType)[keyof typeof FilterType];
 
 export const FilterLevel = {
   Any: 'any',
-  Easy: 'easy',
-  Middle: 'middle',
-  Hard: 'hard',
+  ...QuestLevel,
 } as const;
 
-export type FilterLevelValue = 'any' | QuestLevelValue;
+export type FilterLevelValue = (typeof FilterLevel)[keyof typeof FilterLevel];
 
 export type FilterValue = {
   type: FilterTypeValue;
