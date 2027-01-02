@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import {NavLink} from 'react-router-dom';
-import {AppRoute} from '../../types/routes';
+import {AppRoute} from 'types/routes';
 
 const NAV_ITEMS = [
   {text: 'Квесты', to: AppRoute.Quests},

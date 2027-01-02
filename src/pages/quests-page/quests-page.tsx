@@ -1,9 +1,9 @@
 import {useState} from 'react';
-import CardsGrid from '../../components/cards-grid/cards-grid';
-import Filter from '../../components/filter/filter';
-import PageTitle from '../../components/page-title/page-title';
-import {FilterLevel, FilterType, FilterValue} from '../../types/filter';
-import {QUESTS} from '../../data/quests';
+import CardsGrid from 'components/cards-grid/cards-grid';
+import Filter from 'components/filter/filter';
+import PageTitle from 'components/page-title/page-title';
+import {FilterLevel, FilterType, FilterValue} from 'types/filter';
+import {QUESTS} from 'data/quests';
 
 const INITIAL_FILTER: FilterValue = {level: FilterLevel.Any, type: FilterType.All};
 

@@ -1,6 +1,6 @@
 import classNames from 'classnames';
-import QuestCard from '../quest-card/quest-card';
-import {Quest} from '../../types/quest';
+import QuestCard from 'components/quest-card/quest-card';
+import {Quest} from 'types/quest';
 
 type CardsGridProps = {
   quests: Quest[];

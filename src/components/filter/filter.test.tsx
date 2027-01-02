@@ -1,7 +1,7 @@
 import {fireEvent, render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {useState} from 'react';
-import {FilterLevel, FilterType, FilterValue} from '../../types/filter';
+import {FilterLevel, FilterType, FilterValue} from 'types/filter';
 import Filter from './filter';
 
 const INITIAL_VALUE: FilterValue = {

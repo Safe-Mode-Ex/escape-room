@@ -1,5 +1,5 @@
-import {QuestDetails, QuestLevel, QuestType} from '../types/quest';
-import {AppRoute} from '../types/routes';
+import {QuestDetails, QuestLevel, QuestType} from 'types/quest';
+import {AppRoute} from 'types/routes';
 
 export const QUESTS: QuestDetails[] = [
   {

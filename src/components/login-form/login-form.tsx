@@ -1,9 +1,9 @@
 import {useForm} from 'react-hook-form';
-import Button from '../button/button';
-import CustomCheckbox from '../custom-checkbox/custom-checkbox';
-import CustomInput from '../custom-input/custom-input';
-import {LOGIN_FIELD_NAMES} from '../../types/login';
-import type {LoginFormValues} from '../../types/login';
+import Button from 'components/button/button';
+import CustomCheckbox from 'components/custom-checkbox/custom-checkbox';
+import CustomInput from 'components/custom-input/custom-input';
+import {LOGIN_FIELD_NAMES} from 'types/login';
+import type {LoginFormValues} from 'types/login';
 
 const FORM_ACTION = 'https://echo.htmlacademy.ru/';
 

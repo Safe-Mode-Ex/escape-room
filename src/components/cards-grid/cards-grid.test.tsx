@@ -1,7 +1,7 @@
 import {render, screen} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
-import {Quest, QuestLevel, QuestType} from '../../types/quest';
-import {AppRoute} from '../../types/routes';
+import {Quest, QuestLevel, QuestType} from 'types/quest';
+import {AppRoute} from 'types/routes';
 import CardsGrid from './cards-grid';
 
 const QUESTS: Quest[] = [

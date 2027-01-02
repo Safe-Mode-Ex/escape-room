@@ -1,7 +1,7 @@
 import {render, screen} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
-import {QuestLevel, QuestType} from '../../types/quest';
-import {AppRoute} from '../../types/routes';
+import {QuestLevel, QuestType} from 'types/quest';
+import {AppRoute} from 'types/routes';
 import QuestInfo from './quest-info';
 
 const QUEST_INFO = {

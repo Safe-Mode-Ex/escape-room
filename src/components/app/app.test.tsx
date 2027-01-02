@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {AppRoute} from '../../types/routes';
+import {AppRoute} from 'types/routes';
 import App from './app';
 
 describe('App', () => {

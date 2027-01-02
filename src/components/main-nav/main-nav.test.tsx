@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
-import {AppRoute} from '../../types/routes';
+import {AppRoute} from 'types/routes';
 import MainNav from './main-nav';
 
 const ACTIVE_CASES = [

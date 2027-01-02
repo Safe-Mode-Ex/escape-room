@@ -1,7 +1,7 @@
 import {render, screen} from '@testing-library/react';
 import {useForm} from 'react-hook-form';
 import BookingDateSection from './booking-date-section';
-import type {BookingFormValues} from '../../types/booking';
+import type {BookingFormValues} from 'types/booking';
 
 const SLOTS = [
   {id: 'today9h45m', value: 'today9h45m', label: '9:45'},

@@ -1,5 +1,5 @@
 import {render, screen} from '@testing-library/react';
-import {QuestLevel, QuestLevelValue} from '../../types/quest';
+import {QuestLevel, QuestLevelValue} from 'types/quest';
 import Tags from './tags';
 
 const LEVEL_CASES: Array<[QuestLevelValue, string]> = [

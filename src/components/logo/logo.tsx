@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import {Link} from 'react-router-dom';
-import Icon from '../icon/icon';
+import Icon from 'components/icon/icon';
 
 type LogoProps = {
   className?: string;

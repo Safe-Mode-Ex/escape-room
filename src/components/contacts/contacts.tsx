@@ -1,5 +1,5 @@
-import ContactList from '../contact-list/contact-list';
-import ContactsMap from '../contacts-map/contacts-map';
+import ContactList from 'components/contact-list/contact-list';
+import ContactsMap from 'components/contacts-map/contacts-map';
 
 function Contacts() {
   return (

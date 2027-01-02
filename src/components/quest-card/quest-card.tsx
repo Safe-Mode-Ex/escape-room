@@ -1,8 +1,8 @@
 import classNames from 'classnames';
 import {ReactNode} from 'react';
 import {Link} from 'react-router-dom';
-import Tags from '../tags/tags';
-import {Quest} from '../../types/quest';
+import Tags from 'components/tags/tags';
+import {Quest} from 'types/quest';
 
 const IMAGE_ROOT = `${process.env.PUBLIC_URL ?? ''}/img/content/`;
 const IMAGE_WIDTH = 344;

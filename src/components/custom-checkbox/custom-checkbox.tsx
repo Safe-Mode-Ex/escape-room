@@ -1,6 +1,6 @@
 import {forwardRef, ForwardedRef} from 'react';
 import classNames from 'classnames';
-import Icon from '../icon/icon';
+import Icon from 'components/icon/icon';
 import type {ReactNode} from 'react';
 import type {InputHTMLAttributes} from 'react';
 

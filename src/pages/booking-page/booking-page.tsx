@@ -1,7 +1,7 @@
-import BookingForm from '../../components/booking-form/booking-form';
-import BookingMap from '../../components/booking-map/booking-map';
-import PageTitle from '../../components/page-title/page-title';
-import QuestBackground from '../../components/quest-background/quest-background';
+import BookingForm from 'components/booking-form/booking-form';
+import BookingMap from 'components/booking-map/booking-map';
+import PageTitle from 'components/page-title/page-title';
+import QuestBackground from 'components/quest-background/quest-background';
 
 const BOOKING_PAGE_TITLE = 'Бронирование квеста';
 const BOOKING_QUEST_NAME = 'Маньяк';
