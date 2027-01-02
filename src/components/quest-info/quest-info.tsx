@@ -1,7 +1,7 @@
-import Button from '../button/button';
-import Tags from '../tags/tags';
-import {QUEST_TYPE_LABELS, QuestLevelValue, QuestTypeValue} from '../../types/quest';
-import {AppRoute} from '../../types/routes';
+import Button from 'components/button/button';
+import Tags from 'components/tags/tags';
+import {QUEST_TYPE_LABELS, QuestLevelValue, QuestTypeValue} from 'types/quest';
+import {AppRoute} from 'types/routes';
 
 type QuestInfoProps = {
   name: string;

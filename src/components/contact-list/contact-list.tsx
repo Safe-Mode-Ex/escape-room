@@ -1,5 +1,5 @@
 import {ReactNode} from 'react';
-import ContactItem from '../contact-item/contact-item';
+import ContactItem from 'components/contact-item/contact-item';
 
 type ContactItemData = {
   id: string;

@@ -1,6 +1,6 @@
-import QuestBackground from '../../components/quest-background/quest-background';
-import Contacts from '../../components/contacts/contacts';
-import PageTitle from '../../components/page-title/page-title';
+import QuestBackground from 'components/quest-background/quest-background';
+import Contacts from 'components/contacts/contacts';
+import PageTitle from 'components/page-title/page-title';
 
 const CONTACTS_PAGE_SUBTITLE = 'квесты в\u00A0Санкт-Петербурге';
 const CONTACTS_PAGE_TITLE = 'Контакты';

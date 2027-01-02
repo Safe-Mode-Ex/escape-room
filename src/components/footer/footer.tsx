@@ -1,4 +1,4 @@
-import Socials from '../socials/socials';
+import Socials from 'components/socials/socials';
 
 function Footer() {
   return (

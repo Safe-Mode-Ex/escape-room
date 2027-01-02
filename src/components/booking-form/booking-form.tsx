@@ -1,10 +1,10 @@
 import {useForm} from 'react-hook-form';
-import Button from '../button/button';
-import CustomCheckbox from '../custom-checkbox/custom-checkbox';
-import CustomInput from '../custom-input/custom-input';
-import BookingDateSection from '../booking-date-section/booking-date-section';
-import {BOOKING_FIELD_NAMES} from '../../types/booking';
-import type {BookingDateGroup, BookingFormValues} from '../../types/booking';
+import Button from 'components/button/button';
+import CustomCheckbox from 'components/custom-checkbox/custom-checkbox';
+import CustomInput from 'components/custom-input/custom-input';
+import BookingDateSection from 'components/booking-date-section/booking-date-section';
+import {BOOKING_FIELD_NAMES} from 'types/booking';
+import type {BookingDateGroup, BookingFormValues} from 'types/booking';
 
 const FORM_ACTION = 'https://echo.htmlacademy.ru/';
 

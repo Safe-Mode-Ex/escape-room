@@ -1,13 +1,13 @@
 import {BrowserRouter, Navigate, Route, Routes} from 'react-router-dom';
-import QuestsPage from '../../pages/quests-page/quests-page';
-import QuestPage from '../../pages/quest-page/quest-page';
-import BookingPage from '../../pages/booking-page/booking-page';
-import LoginPage from '../../pages/login-page/login-page';
-import MyQuestsPage from '../../pages/my-quests-page/my-quests-page';
-import ContactsPage from '../../pages/contacts-page/contacts-page';
-import Footer from '../footer/footer';
-import Header from '../header/header';
-import {AppRoute} from '../../types/routes';
+import QuestsPage from 'pages/quests-page/quests-page';
+import QuestPage from 'pages/quest-page/quest-page';
+import BookingPage from 'pages/booking-page/booking-page';
+import LoginPage from 'pages/login-page/login-page';
+import MyQuestsPage from 'pages/my-quests-page/my-quests-page';
+import ContactsPage from 'pages/contacts-page/contacts-page';
+import Footer from 'components/footer/footer';
+import Header from 'components/header/header';
+import {AppRoute} from 'types/routes';
 
 function App() {
   return (

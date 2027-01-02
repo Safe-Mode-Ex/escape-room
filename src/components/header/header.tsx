@@ -1,6 +1,6 @@
-import Button from '../button/button';
-import Logo from '../logo/logo';
-import MainNav from '../main-nav/main-nav';
+import Button from 'components/button/button';
+import Logo from 'components/logo/logo';
+import MainNav from 'components/main-nav/main-nav';
 
 function Header() {
   return (

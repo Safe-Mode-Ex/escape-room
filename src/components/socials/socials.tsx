@@ -1,4 +1,4 @@
-import Icon from '../icon/icon';
+import Icon from 'components/icon/icon';
 
 const SOCIAL_LINKS = [
   {href: '#', label: 'Skype', name: 'skype'},

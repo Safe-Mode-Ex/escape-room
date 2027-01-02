@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
-import {AppRoute} from '../../types/routes';
+import {AppRoute} from 'types/routes';
 import MyQuestsPage from './my-quests-page';
 
 const renderPage = () => render(

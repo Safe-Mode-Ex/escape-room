@@ -1,6 +1,6 @@
 import classNames from 'classnames';
-import Icon from '../icon/icon';
-import {QUEST_LEVEL_LABELS, QuestLevelValue} from '../../types/quest';
+import Icon from 'components/icon/icon';
+import {QUEST_LEVEL_LABELS, QuestLevelValue} from 'types/quest';
 
 type TagsProps = {
   people: string;

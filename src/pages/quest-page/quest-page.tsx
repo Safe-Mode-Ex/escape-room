@@ -1,8 +1,8 @@
 import {Navigate, useParams} from 'react-router-dom';
-import QuestBackground from '../../components/quest-background/quest-background';
-import QuestInfo from '../../components/quest-info/quest-info';
-import {QUESTS} from '../../data/quests';
-import {AppRoute} from '../../types/routes';
+import QuestBackground from 'components/quest-background/quest-background';
+import QuestInfo from 'components/quest-info/quest-info';
+import {QUESTS} from 'data/quests';
+import {AppRoute} from 'types/routes';
 
 function QuestPage() {
   const {id} = useParams<{id: string}>();

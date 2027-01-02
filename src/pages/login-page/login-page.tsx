@@ -1,5 +1,5 @@
-import LoginForm from '../../components/login-form/login-form';
-import QuestBackground from '../../components/quest-background/quest-background';
+import LoginForm from 'components/login-form/login-form';
+import QuestBackground from 'components/quest-background/quest-background';
 
 const LOGIN_BACKGROUND_IMAGE = 'maniac/maniac-size-m';
 

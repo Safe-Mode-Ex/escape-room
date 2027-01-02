@@ -1,5 +1,5 @@
-import CustomRadio from '../custom-radio/custom-radio';
-import type {BookingFormValues, BookingTimeSlot} from '../../types/booking';
+import CustomRadio from 'components/custom-radio/custom-radio';
+import type {BookingFormValues, BookingTimeSlot} from 'types/booking';
 import type {UseFormRegister} from 'react-hook-form';
 
 type BookingDateSectionProps = {

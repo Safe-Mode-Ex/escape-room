@@ -1,6 +1,6 @@
-import Icon from '../icon/icon';
-import {FilterLevel, FilterLevelValue, FilterType, FilterTypeValue, FilterValue} from '../../types/filter';
-import {QUEST_LEVEL_LABELS, QUEST_TYPE_LABELS} from '../../types/quest';
+import Icon from 'components/icon/icon';
+import {FilterLevel, FilterLevelValue, FilterType, FilterTypeValue, FilterValue} from 'types/filter';
+import {QUEST_LEVEL_LABELS, QUEST_TYPE_LABELS} from 'types/quest';
 
 type IconConfig = {
   name: string;

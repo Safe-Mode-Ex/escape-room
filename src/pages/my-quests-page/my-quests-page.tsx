@@ -1,10 +1,10 @@
-import Button from '../../components/button/button';
-import PageTitle from '../../components/page-title/page-title';
-import QuestBackground from '../../components/quest-background/quest-background';
-import QuestCard from '../../components/quest-card/quest-card';
-import {Booking} from '../../types/booking';
-import {QuestLevel, QuestType} from '../../types/quest';
-import {AppRoute} from '../../types/routes';
+import Button from 'components/button/button';
+import PageTitle from 'components/page-title/page-title';
+import QuestBackground from 'components/quest-background/quest-background';
+import QuestCard from 'components/quest-card/quest-card';
+import {Booking} from 'types/booking';
+import {QuestLevel, QuestType} from 'types/quest';
+import {AppRoute} from 'types/routes';
 
 const BACKGROUND_IMAGE = 'maniac/maniac-bg-size-m';
 const BACKGROUND_WIDTH = 1366;
